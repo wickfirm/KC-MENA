@@ -12,6 +12,7 @@ export type DrawerCopy = {
   directionsLabel: string;
   nameLabel: string;
   emailLabel: string;
+  phoneLabel: string;
   messageLabel: string;
   submitLabel: string;
   successMessage: string;
@@ -36,8 +37,11 @@ export type CookieCopy = {
 
 export type SiteSettings = {
   contact: { phone: string; email: string };
+  /** The footer can show two addresses; the second is optional. */
   address: { lines: string[] };
-  brand: { footerCopy: string };
+  secondAddress?: { lines: string[] };
+  /** `footerCopyHidden` takes the text under the logo off while keeping it saved. */
+  brand: { footerCopy: string; footerCopyHidden?: boolean };
   links: { linkedin: string; corporate: string };
   nav: NavItem[];
   chrome: { contactLabel: string; logoAlt: string };
@@ -103,6 +107,7 @@ const DEFAULTS: SiteSettings = {
     directionsLabel: "Get Directions ↗",
     nameLabel: "Full Name",
     emailLabel: "Email",
+    phoneLabel: "Phone Number",
     messageLabel: "Message",
     submitLabel: "Send Enquiry",
     successMessage: "Thank you — your enquiry has been received.",
@@ -140,7 +145,8 @@ export const SETTINGS_KEY = "site";
 export type SiteSettingsInput = {
   contact?: { phone?: string; email?: string };
   address?: { lines?: string[] };
-  brand?: { footerCopy?: string };
+  secondAddress?: { lines?: string[] };
+  brand?: { footerCopy?: string; footerCopyHidden?: boolean };
   links?: { linkedin?: string; corporate?: string };
   nav?: NavItem[];
   chrome?: { contactLabel?: string; logoAlt?: string };
@@ -177,6 +183,10 @@ export function normalizeSiteSettings(value: unknown): SiteSettings {
     .map((loc) => ({ title: loc.title.trim(), lines: loc.lines.map((line) => line.trim()).filter(Boolean), mapUrl: loc.mapUrl.trim() }))
     .slice(0, 8);
   if (!locations.length) locations.push(...DEFAULTS.drawer.locations);
+  // The second footer address is optional: blank lines mean there is only one.
+  const secondLines = Array.isArray(input.secondAddress?.lines)
+    ? (input.secondAddress!.lines! as unknown[]).filter((line): line is string => typeof line === "string" && Boolean(line.trim())).map((line) => line.trim())
+    : [];
   const links = (value: unknown, fallback: FooterLink[]) =>
     Array.isArray(value)
       ? value
@@ -200,7 +210,8 @@ export function normalizeSiteSettings(value: unknown): SiteSettings {
       email: str(input.contact?.email, DEFAULTS.contact.email),
     },
     address: { lines: lines(input.address?.lines, DEFAULTS.address.lines) },
-    brand: { footerCopy: str(input.brand?.footerCopy, DEFAULTS.brand.footerCopy) },
+    secondAddress: secondLines.length ? { lines: secondLines } : undefined,
+    brand: { footerCopy: str(input.brand?.footerCopy, DEFAULTS.brand.footerCopy), footerCopyHidden: input.brand?.footerCopyHidden === true },
     links: {
       linkedin: str(input.links?.linkedin, DEFAULTS.links.linkedin),
       corporate: str(input.links?.corporate, DEFAULTS.links.corporate),
@@ -221,6 +232,7 @@ export function normalizeSiteSettings(value: unknown): SiteSettings {
       directionsLabel: str(drawerCopy.directionsLabel, DEFAULTS.drawerCopy.directionsLabel),
       nameLabel: str(drawerCopy.nameLabel, DEFAULTS.drawerCopy.nameLabel),
       emailLabel: str(drawerCopy.emailLabel, DEFAULTS.drawerCopy.emailLabel),
+      phoneLabel: str(drawerCopy.phoneLabel, DEFAULTS.drawerCopy.phoneLabel),
       messageLabel: str(drawerCopy.messageLabel, DEFAULTS.drawerCopy.messageLabel),
       submitLabel: str(drawerCopy.submitLabel, DEFAULTS.drawerCopy.submitLabel),
       successMessage: str(drawerCopy.successMessage, DEFAULTS.drawerCopy.successMessage),
@@ -275,7 +287,7 @@ export function blankSiteSettings(): SiteSettings {
     copyright: empty,
     bottomLinks: [],
     drawer: { locations: [] },
-    drawerCopy: { eyebrow: empty, heading: empty, body: empty, directionsLabel: empty, nameLabel: empty, emailLabel: empty, messageLabel: empty, submitLabel: empty, successMessage: empty, directPrompt: empty },
+    drawerCopy: { eyebrow: empty, heading: empty, body: empty, directionsLabel: empty, nameLabel: empty, emailLabel: empty, phoneLabel: empty, messageLabel: empty, submitLabel: empty, successMessage: empty, directPrompt: empty },
     cookie: { title: empty, body: empty, policyLabel: empty, policyHref: empty, manageLabel: empty, necessaryLabel: empty, acceptLabel: empty, saveLabel: empty, essentialTitle: empty, essentialBody: empty, analyticsTitle: empty, analyticsBody: empty, mediaTitle: empty, mediaBody: empty },
   };
 }

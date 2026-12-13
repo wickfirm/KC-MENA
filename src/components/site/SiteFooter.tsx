@@ -2,7 +2,8 @@ import type { SiteSettings } from "@/lib/settings";
 
 /** Same markup as the delivered static footer, with content from site settings. */
 export default function SiteFooter({ settings }: { settings: SiteSettings }) {
-  const { contact, address, brand, links, footerColumns, copyright, bottomLinks, chrome } = settings;
+  const { contact, address, secondAddress, brand, links, footerColumns, copyright, bottomLinks, chrome } = settings;
+  const addresses = [address, secondAddress].filter((entry) => entry?.lines.length);
   return (
     <footer id="contact">
       <div className="wrap">
@@ -10,15 +11,17 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
           <div className="foot-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="footer-logo" src="/images/logo kme red.png" alt={chrome.logoAlt} />
-            <p className="foot-brand-copy">{brand.footerCopy}</p>
-            <div className="foot-address">
-              {address.lines.map((line, index) => (
-                <span key={index}>
-                  {line}
-                  {index < address.lines.length - 1 && <br />}
-                </span>
-              ))}
-            </div>
+            {brand.footerCopy && !brand.footerCopyHidden && <p className="foot-brand-copy">{brand.footerCopy}</p>}
+            {addresses.map((entry, addressIndex) => (
+              <div className="foot-address" key={addressIndex}>
+                {entry!.lines.map((line, index) => (
+                  <span key={index}>
+                    {line}
+                    {index < entry!.lines.length - 1 && <br />}
+                  </span>
+                ))}
+              </div>
+            ))}
             <div className="foot-social" aria-label="External links">
               {links.linkedin && (
                 <a className="foot-social-link" href={links.linkedin} target="_blank" rel="noopener" aria-label="Kasumigaseki MENA on LinkedIn" title="LinkedIn">

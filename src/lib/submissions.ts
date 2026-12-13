@@ -1,10 +1,26 @@
 import { query } from "@/lib/db";
+import { hasPhoneNumber } from "@/lib/phone";
 import { isSalesforceConfigured, pushLeadToSalesforce } from "@/lib/salesforce";
 
 export const SUBMISSION_TYPES = ["contact", "enquiry", "career", "newsletter"] as const;
 export type SubmissionType = (typeof SUBMISSION_TYPES)[number];
 
 export const SYNC_STATES = ["pending", "synced", "failed"] as const;
+
+/**
+ * What is missing from an enquiry, as a message for the visitor; null when it can be accepted.
+ * The contact forms (drawer, Contact page, page bands, Home) ask for name, phone number and email,
+ * so a submission without a usable number is refused. Only a job application and a newsletter
+ * sign-up may leave it out: anything else is a contact form, known or not.
+ */
+export function submissionProblem(body: { name?: string; email?: string; phone?: string }, type?: string): string | null {
+  const name = body.name?.trim();
+  const email = body.email?.trim();
+  if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) return "Please provide a name and valid email address.";
+  const phoneOptional = type === "career" || type === "newsletter";
+  if (!phoneOptional && !hasPhoneNumber(body.phone)) return "Please provide your phone number.";
+  return null;
+}
 
 /** Applicant CV limits. Kept under the serverless request-body limit (~4.5 MB). */
 export const CV_MAX_BYTES = 4 * 1024 * 1024;

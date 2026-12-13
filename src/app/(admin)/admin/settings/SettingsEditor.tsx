@@ -37,7 +37,8 @@ export default function SettingsEditor({ settings }: { settings: SiteSettings })
     const next = {
       contact: { phone: value("contactPhone"), email: value("contactEmail") },
       address: { lines: splitLines("addressLines") },
-      brand: { footerCopy: value("footerCopy") },
+      secondAddress: { lines: splitLines("address2Lines") },
+      brand: { footerCopy: value("footerCopy"), footerCopyHidden: form.get("footerCopyShow") !== "on" },
       links: { linkedin: value("linkedinUrl"), corporate: value("corporateUrl") },
       nav,
       chrome: { contactLabel: value("contactLabel"), logoAlt: value("logoAlt") },
@@ -46,7 +47,7 @@ export default function SettingsEditor({ settings }: { settings: SiteSettings })
       bottomLinks: parseLinks("bottomLinks"),
       drawerCopy: {
         eyebrow: value("drawerEyebrow"), heading: value("drawerHeading"), body: value("drawerBody"), directionsLabel: value("drawerDirections"),
-        nameLabel: value("drawerName"), emailLabel: value("drawerEmail"), messageLabel: value("drawerMessage"), submitLabel: value("drawerSubmit"),
+        nameLabel: value("drawerName"), emailLabel: value("drawerEmail"), phoneLabel: value("drawerPhone"), messageLabel: value("drawerMessage"), submitLabel: value("drawerSubmit"),
         successMessage: value("drawerSuccess"), directPrompt: value("drawerDirect"),
       },
       type: readTypeScale(value, "site-type"),
@@ -148,8 +149,10 @@ export default function SettingsEditor({ settings }: { settings: SiteSettings })
 
       <section style={sectionStyle}>
         <h2 style={sectionHeading}>Footer</h2>
-        <LinesField label="Address" name="addressLines" lines={settings.address.lines} />
-        <Field label="Brand copy" name="footerCopy" defaultValue={settings.brand.footerCopy} multiline />
+        <LinesField label="Address 1" name="addressLines" lines={settings.address.lines} />
+        <LinesField label="Address 2 (leave empty to show one address)" name="address2Lines" lines={settings.secondAddress?.lines ?? []} />
+        <label style={labelStyle}><input type="checkbox" name="footerCopyShow" defaultChecked={settings.brand.footerCopyHidden !== true} /> Show the text under the logo</label>
+        <Field label="Text under the logo" name="footerCopy" defaultValue={settings.brand.footerCopy} multiline />
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <Field label="LinkedIn URL" name="linkedinUrl" defaultValue={settings.links.linkedin} />
           <Field label="Corporate website URL" name="corporateUrl" defaultValue={settings.links.corporate} />
@@ -170,9 +173,10 @@ export default function SettingsEditor({ settings }: { settings: SiteSettings })
         <Field label="Heading" name="drawerHeading" defaultValue={settings.drawerCopy.heading} />
         <Field label="Introduction" name="drawerBody" defaultValue={settings.drawerCopy.body} multiline />
         <Field label="Directions label" name="drawerDirections" defaultValue={settings.drawerCopy.directionsLabel} />
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 12 }}>
           <Field label="Name label" name="drawerName" defaultValue={settings.drawerCopy.nameLabel} />
           <Field label="Email label" name="drawerEmail" defaultValue={settings.drawerCopy.emailLabel} />
+          <Field label="Phone label" name="drawerPhone" defaultValue={settings.drawerCopy.phoneLabel || "Phone Number"} />
           <Field label="Message label" name="drawerMessage" defaultValue={settings.drawerCopy.messageLabel} />
         </div>
         <Field label="Submit label" name="drawerSubmit" defaultValue={settings.drawerCopy.submitLabel} />

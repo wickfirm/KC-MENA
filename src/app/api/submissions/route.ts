@@ -2,7 +2,7 @@ import { NextRequest, NextResponse, after } from "next/server";
 import { randomUUID } from "node:crypto";
 import { query } from "@/lib/db";
 import { putObject, cvBucket } from "@/lib/r2";
-import { SUBMISSION_TYPES, cvObjectKey, cvProblem, syncSubmission, type CvMeta } from "@/lib/submissions";
+import { SUBMISSION_TYPES, cvObjectKey, cvProblem, submissionProblem, syncSubmission, type CvMeta } from "@/lib/submissions";
 import { sendMail } from "@/lib/mail";
 
 export const dynamic = "force-dynamic";
@@ -32,10 +32,9 @@ export async function POST(req: NextRequest) {
 
   const name = body.name?.trim();
   const email = body.email?.trim().toLowerCase();
-  if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
-    return NextResponse.json({ error: "Please provide a name and valid email address." }, { status: 400 });
-  }
   const type = (SUBMISSION_TYPES as readonly string[]).includes(body.type ?? "") ? body.type! : "contact";
+  const missing = submissionProblem({ name, email, phone: body.phone }, type);
+  if (missing) return NextResponse.json({ error: missing }, { status: 400 });
   const delivery = body.delivery === "email" || body.delivery === "inbox" ? body.delivery : "both";
   const recipient = body.recipientEmail?.trim() || "";
 

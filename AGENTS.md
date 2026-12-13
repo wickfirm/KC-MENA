@@ -12,6 +12,10 @@ no UI library, no test/lint tooling.
   (structured business editors only), site settings drive header/footer/contact drawer, careers
   Apply posts to `/api/submissions`, listing-page shells (careers/faq/news) are CMS-editable under
   `/admin/site/listing/*`. See the map below for what is still in-code default vs DB-editable.
+- **Client feedback round 1 done:** every sectioned page (Home, About, the 4 business pages, Local Business) has a
+  "Sections" panel (show/hide, move), repeatable rows can be added, removed and reordered, the Global Business callouts
+  sit side by side, the footer takes a second address and can switch its text off, and contact forms require name,
+  email and phone. Rules and tests under *Editor UX*.
 
 ## Commands
 
@@ -149,9 +153,28 @@ except `/admin/login` (redirects with `?next=`). Roles: `admin` / `editor`.
   to `POST /api/preview-draft` (`src/lib/preview-drafts.ts`, one throw-away row per user per page in `settings`, key
   `preview:<userId>:<key>`, 2 h expiry) and the `/preview/*` routes show it with `?draft=1`. Add a previewable editor by extending
   `previewTarget()`, the `PREVIEW_PATH` regex in the enhancer, and a `?draft=1` branch in the preview page. The plain "Preview draft"
-  link shows the last *saved* version.
+  link shows the last *saved* version. A preview route whose view does not load the page stylesheet itself (Home, About —
+  the business and Local Business views do) must render `<ClientPageCss page=… />` and pass the site type as the public page
+  does, or the preview shows the page without its design (`preview/preview-styles.test.tsx`).
 - **Reordering:** `components/admin/Reorder.tsx` (drag + ↑↓) → `POST /api/reorder` for FAQs (per category) and projects (per sector). It
   re-uses the group's existing `sort_order` values so the group's place on the public site never shifts.
+- **Section order / show / hide (client feedback round 1):** Home, About, the four business pages and Local Business keep
+  `layout: { order?: string[]; hidden?: string[] }` inside the page content. `src/lib/section-layout.ts` owns the rules
+  (`visibleSections`, `moveSection`, `setSectionHidden`, `initialSectionLayout`); each content lib lists its sections
+  (`homeSections(document)`, `aboutSections()`, `businessSections(content)`, `localBusinessSections()`); the editor shows the shared
+  `SectionLayoutFields` panel ("Sections"); the view renders what `visibleSections()` returns, in saved order.
+  - A section's own `hidden` flag applies **only while the page has no layout**; once a layout is saved it decides alone (editors
+    write the old flags back on save so nothing else reading them drifts). Hidden ≠ deleted: content stays.
+  - Sections sharing a `group` render inside one wrapper and stay adjacent (text + numbers bands). The hero is `pinned`.
+    Keys missing from a saved `order` are appended in default order; the `↑ ↓`/Show controls are `RowTools` + the panel — reuse them.
+  - **Repeatable rows** (home numbers and cards, business lines, callouts, content sections, local panels) use `useRowIds`:
+    inputs are named by stable row id (`metric-value-<rowId>`), so what was typed travels with the row when it moves. New list
+    control → use it; never name row inputs by index in these editors. Buttons are labelled by *position* (`Move card 2 up`).
+  - Tests: `section-layout.test.ts` (rules), `components/site/section-views.test.tsx` (what each public view renders),
+    `components/admin/section-editors.test.tsx` (what each editor saves — jsdom, mocked fetch; this is how to check the admin
+    UI without a CMS account). The views render the client CSS into `<style>` tags, so assert on the markup from `<main>` on.
+  - Spacing: section padding comes from `--section-*` tokens in `reference/css/site.css` (`!important`), so change spacing there
+    and run `node scripts/sync-client-css.mjs`; two dark Home bands in a row get `dark-before-dark` / `dark-after-dark`.
 - `admin/guide` is the in-CMS user guide (keep it in step with behaviour); `docs/uat/` + `scripts/uat-accounts.mjs` are the UAT package.
 
 ## Gotchas learned the hard way
@@ -198,12 +221,16 @@ except `/admin/login` (redirects with `?next=`). Roles: `admin` / `editor`.
   under `/admin/site/*`), listing-page shells `/admin/site/listing/{careers,faq,news}` (hero,
   heading, intro, empty-state; news also featured-video band, insight cards, disclaimer), news /
   FAQs / jobs / projects / media full CRUD, `/admin/settings` drives header nav, footer brand
-  block, contact details, and ContactDrawer locations (`settings` table, key `site`, via
+  block (text can be switched off, optional second address), contact details, and ContactDrawer
+  locations and field labels (`settings` table, key `site`, via
   `src/lib/settings.ts` — falls back to in-code defaults when the DB is down).
 - Projects render publicly in a band on the 5 business pages (`getPublishedProjectsBySector`,
   `ProjectsSection`) — nothing shows when a sector has no published projects.
 - Careers "Apply" opens an inline form (`JobApplyForm`) posting to `/api/submissions` with
   `type:'career'` + `jobId`; the ContactDrawer form also POSTs to `/api/submissions`.
+- Contact forms (drawer, Contact page, Home lead form, the business-page and Local Business bands) require
+  **name, email and phone**; `submissionProblem()` in `src/lib/submissions.ts` enforces it on the server and
+  `components/site/FieldLabel.tsx` prints the `*`. The Careers application form is unchanged.
 - RSS pipeline is live: `/admin/rss` → "Fetch feeds now" (`POST /api/rss/ingest`, dependency-free
   RSS/Atom parser in `src/lib/rss.ts`) → review queue → Approve creates a **draft** news post
   (source `rss`, `rss_item_id` set) that editors publish from `/admin/news`; Reject hides the item.

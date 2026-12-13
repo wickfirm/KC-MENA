@@ -27,6 +27,5 @@ export function extractInlineCss(html: string): string {
 export const CLIENT_INLINE_OVERRIDES: Partial<Record<ClientPage, string>> = {
   "global-businesses":
     ".biz-platform{padding-bottom:28px !important}" +
-    ".biz-band{padding-top:36px !important;padding-bottom:0 !important}" +
-    ".global-map-cta{padding-top:72px !important;padding-bottom:56px !important}",
+    ".biz-band{padding-top:36px !important;padding-bottom:0 !important}",
 };

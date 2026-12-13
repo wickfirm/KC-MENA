@@ -8,6 +8,7 @@ const sections = [
   { id: "start", title: "Getting started" },
   { id: "roles", title: "Roles: who can do what" },
   { id: "long-pages", title: "Editing long pages" },
+  { id: "sections", title: "Showing, hiding and moving sections" },
   { id: "preview", title: "Previewing your changes" },
   { id: "status", title: "Draft, review and published" },
   { id: "news", title: "News workflow" },
@@ -63,6 +64,23 @@ export default async function GuidePage() {
         <h2 style={h2}>Editing long pages</h2>
         <p style={p}>Page editors can be long. On a wide screen an <strong>On this page</strong> list sits on the right: click a name to jump there, and it follows you as you scroll. <strong>Click a section heading</strong> to fold it away, or use <strong>Collapse all / Expand all</strong>. The bar at the bottom always shows <strong>Save changes</strong>, so you never need to scroll back down.</p>
         <p style={p}>If you have edited something and try to leave, the CMS warns you first. An amber <em>Unsaved changes</em> badge shows while there is something unsaved.</p>
+      </section>
+
+      <section id="sections">
+        <h2 style={h2}>Showing, hiding and moving sections</h2>
+        <p style={p}>Home, About us, Local Business and the four business pages start with a <strong>Sections</strong> list, top to bottom in the order they appear on the site. Switch a section <strong>off</strong> to take it off the page, or use <strong>↑ ↓</strong> to move it. Nothing is deleted: a section switched off keeps its content and comes back exactly as it was. The hero always stays at the top. Save the page as usual; the public site changes once the page is published.</p>
+        <p style={p}>The introduction and the numbers share one band. Move <strong>Numbers</strong> above the text to show the figures first. On Home the two sit side by side, and whichever comes first in the list is the one on the left.</p>
+        <div className="card" style={{ maxWidth: 760, marginBottom: 10 }}>
+          <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.65 }}>
+            <li><strong>Numbers on Home.</strong> Each figure has its own <em>Show</em> switch. One switched off leaves no gap, and the first figure shown becomes the large one. <em>Add a number</em> and <em>Remove</em> change how many there are.</li>
+            <li><strong>Rows with ↑ ↓ next to their heading</strong> (the cards on Home, the business lines on About us and Local Business, the callouts and content sections on the business pages). The arrows move the row, and any numbering (01, 02, 03) follows the new order. <em>Remove</em> deletes that row when you save, so use it only for a row you no longer need. To park a row and keep its text, tick its <em>Hide</em> box instead, where there is one.</li>
+            <li><strong>Quotation marks</strong> (About us). Untick <em>Show quotation marks</em> under the chairman&rsquo;s quote, or under Vision &amp; mission, to print the words without the marks.</li>
+            <li><strong>Callouts</strong> (Global Business). <em>Side by side</em> shows the map and the investor-relations link as two distinct cards in one band; <em>One above the other</em> is the earlier full-width layout.</li>
+            <li><strong>Projects</strong> (business pages). The band appears only when <em>Projects</em> is switched on in the list and the page has published projects. Leave its heading empty to use the standard wording.</li>
+          </ul>
+        </div>
+        <p style={p}>The footer is edited under <Link href="/admin/settings" style={{ textDecoration: "underline" }}>Site settings</Link>: <em>Address 2</em> adds a second office address (leave it empty to show one), and <em>Show the text under the logo</em> switches that paragraph off or on. The contact drawer&rsquo;s wording, including its <em>Phone label</em>, is on the same screen.</p>
+        <p style={p}>Visitors must give their <strong>name, email address and phone number</strong> on every contact form, and most forms ask for a message as well. A field marked <strong>*</strong> cannot be left empty.</p>
       </section>
 
       <section id="preview">

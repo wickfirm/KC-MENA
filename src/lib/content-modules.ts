@@ -7,6 +7,7 @@
  * it must not expose this document as a raw JSON editor.
  */
 
+import type { SectionDef, SectionLayout } from "@/lib/section-layout";
 import type { TypeScale } from "@/lib/type-style";
 
 export type LinkField = {
@@ -52,7 +53,8 @@ export type ContentModule =
       type: "metrics";
       eyebrow?: string;
       heading?: string;
-      items: Array<{ value: string; label: string; note?: string }>;
+      /** `hidden` takes one number off the page; the others close the gap. */
+      items: Array<{ value: string; label: string; note?: string; hidden?: boolean }>;
       source?: LinkField;
       action?: LinkField;
       hidden?: boolean;
@@ -142,6 +144,8 @@ export type ModuleDocument = {
   modules: ContentModule[];
   /** Overrides the site-wide type for this page. Blank roles keep the site setting. */
   type?: TypeScale;
+  /** Which modules the page shows, and in what order. Before a document has one, each module's `hidden` decides. */
+  layout?: SectionLayout;
 };
 
 export type TemplateKey =

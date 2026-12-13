@@ -1,4 +1,23 @@
 import { validateModuleDocument, type ContentModule, type ModuleDocument } from "@/lib/content-modules";
+import type { SectionDef } from "@/lib/section-layout";
+
+/** The Home page's sections, top to bottom. The text and the numbers share one band. */
+const HOME_SECTIONS: SectionDef[] = [
+  { key: "hero", label: "Hero", pinned: true },
+  { key: "about", label: "About the company (text)", group: "about" },
+  { key: "group-metrics", label: "Numbers", group: "about" },
+  { key: "local-businesses", label: "What we do" },
+  { key: "locations", label: "Our reach" },
+  { key: "global-businesses", label: "Global businesses" },
+  { key: "news-updates", label: "News & updates" },
+  { key: "contact", label: "Contact call-to-action" },
+];
+
+/** The sections this document has, for the editor's Sections panel and the page view alike. */
+export function homeSections(document: ModuleDocument): SectionDef[] {
+  const present = new Set(document.modules.map((module) => module.id));
+  return HOME_SECTIONS.filter((section) => present.has(section.key));
+}
 
 /** Default content mirrors the supplied Home HTML until the client publishes CMS content. */
 export const DEFAULT_HOME_CONTENT: ModuleDocument = {

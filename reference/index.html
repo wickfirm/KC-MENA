@@ -164,10 +164,15 @@
   /* ---------- about platform ---------- */
   .about{ padding:4.5vw 0; background:var(--white); color:var(--ink); }
   .about h1, .about h2, .about h3{ color:var(--ink); }
-  .about-platform{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
-  .about-left{ padding-top:6px; }
+  .about-platform{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,5vw,84px); align-items:stretch; }
+  .about-platform-single{ grid-template-columns:minmax(0,1fr); }
+  .about-platform-single .about-right{ max-width:860px; }
+  .about-left{ display:flex; flex-direction:column; align-items:flex-start; padding-top:6px; }
   .eyebrow-rule{ width:42px; height:1px; background:var(--grey-4); margin:16px 0 28px; }
   .about-left h2{ font-size:clamp(1.7rem,2.6vw,2.35rem); line-height:1.38; max-width:22ch; }
+  .about-left p{ margin-top:22px; max-width:46ch; color:var(--grey-6); font-size:1.05rem; line-height:1.62; }
+  /* The link sits at the foot of the text column, level with the bottom of the numbers table. */
+  .about-link{ margin-top:auto; padding-top:32px; }
   .btn-video-inline{
     margin-top:34px; display:inline-flex; align-items:center; gap:12px;
     background:var(--black); color:var(--white); border:none; padding:15px 26px;
@@ -177,17 +182,17 @@
   .btn-video-inline:hover{ background:var(--grey-6); }
   .vi-play{ width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,0.6); display:flex; align-items:center; justify-content:center; }
 
-  .about-right{ cursor:pointer; }
-  .stat-row{ border-top:1px solid var(--grey-2); padding:26px 0; }
-  .stat-row:last-of-type{ }
-  .stat-big{ font-family:'Noto Serif', serif; font-size:clamp(2.1rem,3.2vw,3rem); color:var(--ink); font-weight:600; }
-  .stat-big-sm{ font-family:'Noto Serif', serif; font-size:clamp(1.7rem,2.4vw,2.2rem); color:var(--ink); font-weight:600; }
-  .stat-label{ margin-top:8px; font-size:0.82rem; color:var(--grey-6); }
-  .stat-row.split{ display:flex; }
-  .stat-half{ flex:1; padding-right:24px; }
-  .stat-half + .stat-half{ border-left:1px solid var(--grey-2); padding-left:24px; }
-  .stat-footnote{ margin-top:22px; padding-top:18px; border-top:1px solid var(--grey-2); font-size:0.72rem; color:var(--grey-5);  text-align:right;}
+  /* ---------- the numbers: a table, label left and value right on hairline rows ---------- */
+  .about-right{ min-width:0; }
+  .stat-table{ border-bottom:1px solid var(--grey-2); }
+  .stat-row{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:24px; border-top:1px solid var(--grey-2); padding:22px 0; }
+  .stat-row-lead{ padding:12px 0; }
+  .stat-row .stat-label{ margin-top:0; font-size:clamp(0.95rem,1.05vw,1.15rem); line-height:1.35; color:var(--ink); }
+  .stat-value{ font-family:'Noto Serif', serif; font-weight:600; color:var(--ink); line-height:1.1; text-align:right; white-space:nowrap; font-size:clamp(1.9rem,2.6vw,3rem); }
+  .stat-row-lead .stat-value{ font-size:clamp(2.5rem,4vw,4.6rem); }
+  .stat-footnote{ margin-top:20px; font-size:0.8rem; color:var(--grey-5); text-align:right; }
   .stat-footnote a{ color:var(--grey-5); border-bottom:1px solid var(--grey-3); }
+  .about-right .stat-know-more{ margin-top:26px; }
 
   /* ---------- what we do ---------- */
   .section{ padding:4vw 0; }
@@ -413,6 +418,10 @@
     nav a{ display:block; padding:15px 0; font-size:0.82rem; }
     .header-cta .tse-tag{ display:none; }
     .lead-grid{ grid-template-columns:1fr; gap:32px; }
+    .about-platform{ grid-template-columns:minmax(0,1fr); gap:36px; }
+    .about-platform-single .about-right{ max-width:none; }
+    .about-link{ margin-top:0; padding-top:28px; }
+    .stat-row .stat-label{ font-size:1rem; }
     .about-grid{ grid-template-columns:1fr; }
     .stats-grid{ grid-template-columns:repeat(2,1fr); gap:24px 0; }
     .stat{ border-left:none; padding-left:0; }

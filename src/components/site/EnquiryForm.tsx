@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import FieldLabel from "@/components/site/FieldLabel";
 
 /** Contact-page enquiry form — markup mirrors the delivered .gen-form;
  *  submissions persist to /api/submissions instead of opening a mail client. */
@@ -84,18 +85,18 @@ export default function EnquiryForm({
           <form className="gen-form" onSubmit={submit}>
             <div className="form-row">
               <div className="form-field">
-                <label htmlFor="cname">{nameLabel}</label>
-                <input type="text" id="cname" name="cname" required />
+                <FieldLabel htmlFor="cname">{nameLabel}</FieldLabel>
+                <input type="text" id="cname" name="cname" autoComplete="name" required />
               </div>
               <div className="form-field">
-                <label htmlFor="cemail">{emailLabel}</label>
-                <input type="email" id="cemail" name="cemail" required />
+                <FieldLabel htmlFor="cemail">{emailLabel}</FieldLabel>
+                <input type="email" id="cemail" name="cemail" autoComplete="email" required />
               </div>
             </div>
             <div className="form-row">
               <div className="form-field">
-                <label htmlFor="cphone">{phoneLabel}</label>
-                <input type="tel" id="cphone" name="cphone" />
+                <FieldLabel htmlFor="cphone">{phoneLabel}</FieldLabel>
+                <input type="tel" id="cphone" name="cphone" autoComplete="tel" required />
               </div>
               <div className="form-field">
                 <label htmlFor="csubject">{subjectLabel}</label>
@@ -103,7 +104,7 @@ export default function EnquiryForm({
               </div>
             </div>
             <div className="form-field">
-              <label htmlFor="cmessage">{messageLabel}</label>
+              <FieldLabel htmlFor="cmessage">{messageLabel}</FieldLabel>
               <textarea id="cmessage" name="cmessage" required />
             </div>
             <div style={{ marginTop: 16 }}>

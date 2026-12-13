@@ -1,8 +1,12 @@
+import type { SectionDef, SectionLayout } from "@/lib/section-layout";
 import type { TypeScale } from "@/lib/type-style";
 
+/** `quotes: false` prints the words without the surrounding quotation marks. */
 export type AboutContent = {
   version: 1;
   type?: TypeScale;
+  /** Which sections the page shows, and in what order. Before a page has one, `hidden` on a section decides. */
+  layout?: SectionLayout;
   hero: { heading: string; image: { src: string; alt: string }; hidden?: boolean; typeStyle?: TypeScale };
   overview: {
     eyebrow: string; intro: string;
@@ -13,10 +17,25 @@ export type AboutContent = {
     source?: { label: string; href: string; hidden?: boolean };
     action: { label: string; href: string; hidden?: boolean };
   };
-  chairman: { eyebrow: string; quote: string; paragraphs: string[]; name: string; title: string; image: { src: string; alt: string }; hidden?: boolean; typeStyle?: TypeScale };
-  visionMission: Array<{ eyebrow: string; quote: string; attribution: string; hidden?: boolean; typeStyle?: TypeScale }>;
+  chairman: { eyebrow: string; quote: string; quotes?: boolean; paragraphs: string[]; name: string; title: string; image: { src: string; alt: string }; hidden?: boolean; typeStyle?: TypeScale };
+  visionMission: Array<{ eyebrow: string; quote: string; quotes?: boolean; attribution: string; hidden?: boolean; typeStyle?: TypeScale }>;
   principles: Array<{ eyebrow: string; title: string; body: string; hidden?: boolean; typeStyle?: TypeScale }>;
 };
+
+/** The About page's sections, top to bottom. The overview text, numbers and business lines share one band. */
+const ABOUT_SECTIONS: SectionDef[] = [
+  { key: "hero", label: "Hero", pinned: true },
+  { key: "intro", label: "Company overview (text)", group: "overview" },
+  { key: "numbers", label: "Numbers", group: "overview" },
+  { key: "lines", label: "Business lines", group: "overview" },
+  { key: "chairman", label: "Chairman message" },
+  { key: "vision", label: "Vision & mission" },
+  { key: "philosophy", label: "Philosophy & guiding principle" },
+];
+
+export function aboutSections(): SectionDef[] {
+  return ABOUT_SECTIONS;
+}
 
 export const DEFAULT_ABOUT_CONTENT: AboutContent = {
   version: 1,

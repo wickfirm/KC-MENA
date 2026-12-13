@@ -107,7 +107,10 @@
   /* ---------- numbers band: BLACK ---------- */
   .intro-bold{ font-family:'Noto Serif', serif; font-weight:600; font-size:clamp(1.15rem,1.8vw,1.4rem); line-height:1.55; color:var(--ink); max-width:78ch; }
   .intro-reg{ margin-top:22px; font-size:0.95rem; line-height:1.7; color:var(--grey-6); max-width:80ch; }
-  .about-stats{ margin-top:38px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--grey-2); border:1px solid var(--grey-2); }
+  /* The overview text, numbers and business lines are stacked here in any order; the gap keeps them evenly spaced. */
+  .about-parts{ display:grid; gap:40px; }
+  .about-lines{ display:grid; }
+  .about-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--grey-2); border:1px solid var(--grey-2); }
   .about-stat{ background:var(--white); padding:28px; }
   .about-stat strong{ display:block; font-family:'Noto Serif',serif; font-size:clamp(1.9rem,3vw,2.65rem); line-height:1; color:var(--ink); }
   .about-stat span{ display:block; margin-top:10px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--grey-5); font-weight:600; }
@@ -115,12 +118,12 @@
   .about-stat-source a{ color:var(--grey-6); border-bottom:1px solid var(--grey-3); }
 
   /* numbered business lines on About */
-  .about-biz{ margin-top:52px; border-top:1px solid var(--grey-2); }
-  .biz-row{ display:grid; grid-template-columns:64px 1fr; gap:30px; padding:34px 0; border-bottom:1px solid var(--grey-2); }
+  .about-biz{ border-top:1px solid var(--grey-2); }
+  .biz-row{ display:grid; grid-template-columns:64px 1fr; gap:30px; padding:26px 0; border-bottom:1px solid var(--grey-2); }
   .biz-num{ font-family:'Noto Serif',serif; font-size:1.35rem; font-weight:600; color:var(--grey-4); }
   .biz-title{ font-family:'Noto Serif',serif; font-size:1.35rem; font-weight:600; color:var(--ink); }
   .biz-desc{ margin-top:10px; font-size:0.95rem; line-height:1.7; color:var(--grey-6); max-width:72ch; }
-  .about-cta{ margin-top:40px; }
+  .about-cta{ margin-top:28px; }
 
   /* ---------- message from the Chairman ---------- */
   .ceo-section{ background:var(--grey-1); padding:60px 0; }

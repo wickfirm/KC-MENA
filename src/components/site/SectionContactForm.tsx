@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import FieldLabel from "@/components/site/FieldLabel";
 
 /** Contact form used inside the shared SectionContact band. Markup mirrors the
  *  delivered .contact-form; submissions persist to /api/submissions. */
@@ -82,18 +83,18 @@ export default function SectionContactForm({
     <form className="contact-form" onSubmit={submit}>
       <div className="form-row">
         <div className="form-field">
-          <label htmlFor="fname">{nameLabel}</label>
+          <FieldLabel htmlFor="fname">{nameLabel}</FieldLabel>
           <input type="text" id="fname" name="fname" required />
         </div>
         <div className="form-field">
-          <label htmlFor="femail">{emailLabel}</label>
+          <FieldLabel htmlFor="femail">{emailLabel}</FieldLabel>
           <input type="email" id="femail" name="femail" required />
         </div>
       </div>
       <div className="form-row">
         <div className="form-field">
-          <label htmlFor="fphone">{phoneLabel}</label>
-          <input type="tel" id="fphone" name="fphone" />
+          <FieldLabel htmlFor="fphone">{phoneLabel}</FieldLabel>
+          <input type="tel" id="fphone" name="fphone" autoComplete="tel" required />
         </div>
         <div className="form-field">
           <label htmlFor="fsubject">{subjectLabel}</label>
@@ -102,7 +103,7 @@ export default function SectionContactForm({
       </div>
       <div className="form-row">
         <div className="form-field full">
-          <label htmlFor="fmessage">{messageLabel}</label>
+          <FieldLabel htmlFor="fmessage">{messageLabel}</FieldLabel>
           <textarea id="fmessage" name="fmessage" required />
         </div>
       </div>

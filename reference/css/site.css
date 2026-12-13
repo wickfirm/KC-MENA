@@ -3,10 +3,10 @@
   --site-max: 1240px;
   --site-gutter: clamp(48px, 6vw, 86px);
   --hero-size: 620px;
-  --section-xl: 112px;
-  --section-lg: 96px;
-  --section-md: 72px;
-  --section-sm: 56px;
+  --section-xl: 88px;
+  --section-lg: 72px;
+  --section-md: 56px;
+  --section-sm: 40px;
   --accent-red: #A6192E;
 }
 
@@ -134,9 +134,25 @@ nav a:hover::after {
   padding-bottom: var(--section-lg) !important;
 }
 
+/* A heading block that ends its section leaves no gap under it. */
 .head {
   max-width: 760px;
-  margin-bottom: 52px;
+  margin-bottom: 40px;
+}
+
+.head:last-child {
+  margin-bottom: 0;
+}
+
+/* Two dark bands in a row read as one long section: a hairline and a shorter gap split them.
+   The page view adds these classes wherever a dark section follows another. */
+.dark-before-dark {
+  padding-bottom: calc(var(--section-lg) * 0.65) !important;
+}
+
+.dark-after-dark {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: calc(var(--section-lg) * 0.65) !important;
 }
 
 .head h2 {
@@ -222,25 +238,25 @@ nav a:hover::after {
   text-align: right;
 }
 
+/* Text link with an arrow and a rule under it (Home: "Know more" at the foot of the numbers band). */
 .stat-know-more {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 10px 18px;
-  border: 1px solid var(--black);
+  gap: 10px;
+  padding: 0 0 7px;
+  border: 0;
+  border-bottom: 1px solid var(--black);
   color: var(--black);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
   text-transform: uppercase;
-  transition: background .25s ease, color .25s ease, border-color .25s ease;
+  transition: opacity .25s ease;
 }
 
 .stat-know-more:hover {
-  background: var(--black);
-  color: var(--white);
+  opacity: 0.55;
 }
 
 footer .foot-grid {
@@ -584,9 +600,9 @@ footer .foot-grid li {
   :root {
     --site-gutter: 32px;
     --hero-size: 560px;
-    --section-xl: 96px;
-    --section-lg: 80px;
-    --section-md: 64px;
+    --section-xl: 72px;
+    --section-lg: 60px;
+    --section-md: 48px;
   }
 
   nav ul {
@@ -616,10 +632,10 @@ footer .foot-grid li {
   :root {
     --site-gutter: 22px;
     --hero-size: 450px;
-    --section-xl: 72px;
-    --section-lg: 64px;
-    --section-md: 56px;
-    --section-sm: 40px;
+    --section-xl: 56px;
+    --section-lg: 48px;
+    --section-md: 40px;
+    --section-sm: 32px;
   }
 
   html,

@@ -9,6 +9,7 @@ export type BusinessDetailSlug = (typeof BUSINESS_DETAIL_SLUGS)[number];
 
 import type { TypeScale } from "@/lib/type-style";
 import type { FormDelivery } from "@/lib/form-delivery";
+import type { SectionDef, SectionLayout } from "@/lib/section-layout";
 
 export type BusinessCallout = {
   eyebrow: string;
@@ -25,6 +26,10 @@ export type BusinessCallout = {
 export type BusinessDetailContent = {
   version: 1;
   type?: TypeScale;
+  /** Which sections the page shows, and in what order. Before a page has one, each section's own `hidden` decides. */
+  layout?: SectionLayout;
+  /** "side-by-side" (the default) shows the callouts as distinct cards in one band; "stacked" puts each in its own band. */
+  calloutsLayout?: "side-by-side" | "stacked";
   hero: { title: string; image: string; hidden?: boolean; typeStyle?: TypeScale };
   overview: { eyebrow: string; heading: string; body?: string };
   /** Detailed track-record layout used by the Global Business reference page. */
@@ -175,6 +180,28 @@ const details: Record<BusinessDetailSlug, BusinessDetailContent> = {
 };
 
 export const DEFAULT_BUSINESS_DETAILS = details;
+
+/** The sections a business page has, top to bottom. The introduction and the numbers share one band. */
+export function businessSections(content: BusinessDetailContent): SectionDef[] {
+  const sections: SectionDef[] = [
+    { key: "hero", label: "Hero", pinned: true },
+    { key: "intro", label: "Introduction (heading and text)", group: "platform" },
+    { key: "numbers", label: "Numbers", group: "platform" },
+  ];
+  if (content.bizBand) sections.push({ key: "biz-band", label: "Businesses heading" });
+  if (content.sections.length) sections.push({ key: "content", label: "Business sections" });
+  if (content.callouts?.length) sections.push({ key: "callouts", label: "Callouts" });
+  sections.push({ key: "projects", label: "Projects" });
+  if (content.contact) sections.push({ key: "contact", label: "Contact section" });
+  return sections;
+}
+
+/** The sections hidden on a business page saved before layouts existed. */
+export function businessLegacyHidden(content: BusinessDetailContent, key: string): boolean {
+  if (key === "projects") return !content.projectsHeading;
+  if (key === "contact") return content.contactSection === false || content.contact?.hidden === true;
+  return false;
+}
 
 export function isBusinessDetailSlug(value: string): value is BusinessDetailSlug {
   return BUSINESS_DETAIL_SLUGS.includes(value as BusinessDetailSlug);

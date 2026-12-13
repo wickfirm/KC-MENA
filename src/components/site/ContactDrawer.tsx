@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import type { SiteSettings } from "@/lib/settings";
+import FieldLabel from "@/components/site/FieldLabel";
 
 /** Same markup + IDs as the delivered static contact drawer —
  *  Open/close is controlled by SiteChrome; the enquiry form persists
@@ -29,6 +30,7 @@ export default function ContactDrawer({ settings, open, onClose, onHoverKeep, on
           subject: "Kasumigaseki MENA inquiry",
           name: values.get("name"),
           email: values.get("email"),
+          phone: values.get("phone"),
           message: values.get("message"),
         }),
       });
@@ -78,15 +80,19 @@ export default function ContactDrawer({ settings, open, onClose, onHoverKeep, on
 
           <form className="drawer-form" onSubmit={submitEnquiry}>
             <div className="form-field">
-              <label htmlFor="dname">{drawerCopy.nameLabel}</label>
-              <input type="text" id="dname" name="name" required />
+              <FieldLabel htmlFor="dname">{drawerCopy.nameLabel}</FieldLabel>
+              <input type="text" id="dname" name="name" autoComplete="name" required />
             </div>
             <div className="form-field">
-              <label htmlFor="demail">{drawerCopy.emailLabel}</label>
-              <input type="email" id="demail" name="email" required />
+              <FieldLabel htmlFor="demail">{drawerCopy.emailLabel}</FieldLabel>
+              <input type="email" id="demail" name="email" autoComplete="email" required />
             </div>
             <div className="form-field">
-              <label htmlFor="dmessage">{drawerCopy.messageLabel}</label>
+              <FieldLabel htmlFor="dphone">{drawerCopy.phoneLabel || "Phone Number"}</FieldLabel>
+              <input type="tel" id="dphone" name="phone" autoComplete="tel" required />
+            </div>
+            <div className="form-field">
+              <FieldLabel htmlFor="dmessage">{drawerCopy.messageLabel}</FieldLabel>
               <textarea id="dmessage" name="message" required></textarea>
             </div>
             <div className={`form-note${status ? " show" : ""}${status && !isSuccess ? " error-msg" : ""}`} id="drawerNote" role={isSuccess ? "status" : "alert"} aria-live="polite">

@@ -3,14 +3,48 @@ import type { BusinessCallout, BusinessDetailContent } from "@/lib/business-deta
 
 const ARROW = (
   <svg width="13" height="9" viewBox="0 0 14 10" fill="none" aria-hidden="true">
-    <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="white" strokeWidth="1.2" />
+    <path d="M1 5H13M13 5L9 1M13 5L9 9" stroke="currentColor" strokeWidth="1.2" />
   </svg>
 );
 
-/** Business-page callout band. Three delivered variants:
- *  "map" (global-location strip), "ir" (two-column IR band), "generic". */
-export default function BusinessCalloutBand({ callout, locations }: { callout: BusinessCallout; locations?: BusinessDetailContent["locations"] }) {
-  if (callout.hidden) return null;
+type Props = {
+  callouts: BusinessCallout[];
+  /** "side-by-side" (the default): distinct cards in one band. "stacked": each callout in its own band. */
+  layout?: "side-by-side" | "stacked";
+  locations?: BusinessDetailContent["locations"];
+};
+
+/**
+ * The callouts of a business page (Global Business: the map and the investor-relations links).
+ * Side by side they read as two different things: the first a dark card, the second a light one.
+ */
+export default function BusinessCalloutBand({ callouts, layout = "side-by-side", locations }: Props) {
+  const shown = callouts.filter((callout) => !callout.hidden);
+  if (!shown.length) return null;
+  if (layout === "stacked") return <>{shown.map((callout, index) => <StackedCallout key={index} callout={callout} locations={locations} />)}</>;
+  return (
+    <section className="section callout-band">
+      <div className="wrap">
+        <div className={shown.length > 1 ? "callout-grid" : "callout-grid callout-grid-single"}>
+          {shown.map((callout, index) => (
+            <article className={index % 2 === 0 ? "callout-card callout-card-dark" : "callout-card"} key={index}>
+              <span className="eyebrow">{callout.eyebrow}</span>
+              <h2>{callout.heading}</h2>
+              <p>{callout.body}</p>
+              <Link href={callout.href} className="btn btn-solid" target="_blank" rel="noreferrer" style={index % 2 === 0 ? { background: "var(--white)", color: "var(--black)" } : undefined}>
+                {callout.label} {ARROW}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** One callout in its own band, in the delivered layout of its variant:
+ *  "map" (with the location strip), "ir" (text left, button right), or a plain text block. */
+function StackedCallout({ callout, locations }: { callout: BusinessCallout; locations?: BusinessDetailContent["locations"] }) {
   if (callout.variant === "map") {
     return (
       <section className="section global-map-cta" style={{ paddingTop: 72, paddingBottom: 56 }}>
